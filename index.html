@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OCR Image to Text</title>
+</head>
+<body>
+
+<h2>Upload Image for Text Extraction</h2>
+
+<input type="file" id="imageInput">
+<button onclick="uploadImage()">Upload</button>
+
+<h3>Extracted Text:</h3>
+<pre id="output"></pre>
+
+<a id="downloadLink" style="display:none">Download Text File</a>
+
+<script>
+function uploadImage() {
+    let file = document.getElementById("imageInput").files[0];
+    let formData = new FormData();
+    formData.append("image", file);
+
+    fetch("/upload", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("output").innerText = data.text;
+
+        let link = document.getElementById("downloadLink");
+        link.href = data.download;
+        link.innerText = "Download TXT";
+        link.style.display = "block";
+    });
+}
+</script>
+
+</body>
+</html>
